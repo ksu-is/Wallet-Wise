@@ -15,6 +15,7 @@ def display_menu():
     print("3. View Remaining Balance")
     print("4. Set Savings Goal")
     print("5. Exit")
+    print("6. View Expense History")
     print("================================")
 
 
@@ -60,22 +61,41 @@ def track_expenses():
 
     try:
         amount = float(input("Enter expense amount: $"))
+
         if amount <= 0:
             print("Expense must be greater than zero.")
             return
 
         if amount < 0:
             print("Expense cannot be negative.")
+
         else:
-            expenses.append(amount)
+            expenses.append({
+                "category": categories[category_choice],
+                "amount": amount
+    })
             print(f"{categories[category_choice]} expense successfully recorded: ${amount:.2f}")
 
     except ValueError:
         print("Please enter a valid number.")
 
+def view_expense_history():
+    if len(expenses) == 0:
+        print("No expenses recorded yet.")
+    else:
+        print("\n===== EXPENSE HISTORY =====")
+
+        for expense in expenses:
+            print(f"Category: {expense['category']}")
+            print(f"Amount: ${expense['amount']:.2f}")
+            print("---------------------------")
+
+        total = sum(expense["amount"] for expense in expenses)
+        print(f"Total Expenses: ${total:.2f}")
+
 
 def calculate_balance():
-    total_expenses = sum(expenses)
+    total_expenses = sum(expense["amount"] for expense in expenses)
     balance = income - total_expenses
 
     print(f"Total Income: ${income:.2f}")
@@ -101,7 +121,7 @@ def check_savings_progress():
     if savings_goal <= 0:
         print("Please set a savings goal first.")
     else:
-        total_expenses = sum(expenses)
+        total_expenses = sum(expense["amount"] for expense in expenses)
         balance = income - total_expenses
 
         progress = (balance / savings_goal) * 100
@@ -120,7 +140,7 @@ def main():
     while True:
         display_menu()
 
-        choice = input("Please select an option (1-5): ")
+        choice = input("Please select an option (1-6): ")
 
         if choice == "1":
             enter_income()
@@ -138,6 +158,9 @@ def main():
         elif choice == "5":
             print("Thank you for using Wallet Wise!")
             break
+
+        elif choice == "6":
+            view_expense_history()
 
         else:
             print("Invalid selection. Please try again.")
