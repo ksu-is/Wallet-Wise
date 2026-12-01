@@ -35,6 +35,29 @@ def enter_income():
 
 
 def track_expenses():
+    print("\nExpense Categories")
+    print("1. Food")
+    print("2. Shopping")
+    print("3. Bills")
+    print("4. Transportation")
+    print("5. Entertainment")
+    print("6. Other")
+
+    category_choice = input("Select an expense category (1-6): ")
+
+    categories = {
+        "1": "Food",
+        "2": "Shopping",
+        "3": "Bills",
+        "4": "Transportation",
+        "5": "Entertainment",
+        "6": "Other"
+    }
+
+    if category_choice not in categories:
+        print("Invalid category selection.")
+        return
+
     try:
         amount = float(input("Enter expense amount: $"))
 
@@ -42,7 +65,7 @@ def track_expenses():
             print("Expense cannot be negative.")
         else:
             expenses.append(amount)
-            print(f"Expense successfully recorded: ${amount:.2f}")
+            print(f"{categories[category_choice]} expense successfully recorded: ${amount:.2f}")
 
     except ValueError:
         print("Please enter a valid number.")
