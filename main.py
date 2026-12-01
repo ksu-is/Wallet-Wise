@@ -14,8 +14,9 @@ def display_menu():
     print("2. Track Expenses")
     print("3. View Remaining Balance")
     print("4. Set Savings Goal")
-    print("5. Exit")
-    print("6. View Expense History")
+    print("5. View Expense History")
+    print("6. View Spending by Category")
+    print("7. Exit")
     print("================================")
 
 
@@ -93,6 +94,30 @@ def view_expense_history():
         total = sum(expense["amount"] for expense in expenses)
         print(f"Total Expenses: ${total:.2f}")
 
+def view_category_totals():
+    if len(expenses) == 0:
+        print("No expenses recorded yet.")
+    else:
+        category_totals = {}
+
+        for expense in expenses:
+            category = expense["category"]
+            amount = expense["amount"]
+
+            if category in category_totals:
+                category_totals[category] += amount
+            else:
+                category_totals[category] = amount
+
+        print("\n===== SPENDING BY CATEGORY =====")
+
+        for category, total in category_totals.items():
+            print(f"{category}: ${total:.2f}")
+
+        total = sum(expense["amount"] for expense in expenses)
+
+        print("--------------------------------")
+        print(f"Total Expenses: ${total:.2f}")
 
 def calculate_balance():
     total_expenses = sum(expense["amount"] for expense in expenses)
@@ -140,7 +165,7 @@ def main():
     while True:
         display_menu()
 
-        choice = input("Please select an option (1-6): ")
+        choice = input("Please select an option (1-7): ")
 
         if choice == "1":
             enter_income()
@@ -156,11 +181,14 @@ def main():
             set_savings_goal()
 
         elif choice == "5":
-            print("Thank you for using Wallet Wise!")
-            break
+            view_expense_history()
 
         elif choice == "6":
-            view_expense_history()
+            view_category_totals()
+
+        elif choice == "7":
+            print("Thank you for using Wallet Wise!")
+            break
 
         else:
             print("Invalid selection. Please try again.")
