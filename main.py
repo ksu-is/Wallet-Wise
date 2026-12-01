@@ -1,9 +1,10 @@
+
 # Wallet Wise - Budgeting and Savings Tracker
 
 # Store the user's financial information
 income = 0.0
 expenses = []
-
+savings_goal = 0.0
 
 def display_menu():
     print("\n================================")
@@ -17,6 +18,78 @@ def display_menu():
     print("================================")
 
 
+def enter_income():
+    global income
+
+    try:
+        income = float(input("Enter your income: $"))
+
+        if income < 0:
+            print("Income cannot be negative.")
+            income = 0.0
+        else:
+            print(f"Income successfully recorded: ${income:.2f}")
+
+    except ValueError:
+        print("Please enter a valid number.")
+
+
+def track_expenses():
+    try:
+        amount = float(input("Enter expense amount: $"))
+
+        if amount < 0:
+            print("Expense cannot be negative.")
+        else:
+            expenses.append(amount)
+            print(f"Expense successfully recorded: ${amount:.2f}")
+
+    except ValueError:
+        print("Please enter a valid number.")
+
+
+def calculate_balance():
+    total_expenses = sum(expenses)
+    balance = income - total_expenses
+
+    print(f"Total Income: ${income:.2f}")
+    print(f"Total Expenses: ${total_expenses:.2f}")
+    print(f"Remaining Balance: ${balance:.2f}")
+
+def set_savings_goal():
+    global savings_goal
+
+    try:
+        savings_goal = float(input("Enter your savings goal: $"))
+
+        if savings_goal <= 0:
+            print("Savings goal must be greater than zero.")
+            savings_goal = 0.0
+        else:
+            print(f"Savings goal successfully set: ${savings_goal:.2f}")
+
+    except ValueError:
+        print("Please enter a valid number.")
+
+def check_savings_progress():
+    if savings_goal <= 0:
+        print("Please set a savings goal first.")
+    else:
+        total_expenses = sum(expenses)
+        balance = income - total_expenses
+
+        progress = (balance / savings_goal) * 100
+
+        print(f"Savings Goal: ${savings_goal:.2f}")
+        print(f"Current Balance: ${balance:.2f}")
+        print(f"Savings Progress: {progress:.1f}%")
+        if balance >= savings_goal:
+            print("Congratulations! You've reached your savings goal!")
+        else:
+            remaining = savings_goal - balance
+            print(f"You're still working toward your savings goal!")
+            print(f"You need ${remaining:.2f} more to reach your goal.")
+
 def main():
     while True:
         display_menu()
@@ -24,16 +97,17 @@ def main():
         choice = input("Please select an option (1-5): ")
 
         if choice == "1":
-            print("Income tracking selected.")
+            enter_income()
 
         elif choice == "2":
-            print("Expense tracking selected.")
+            track_expenses()
 
         elif choice == "3":
-            print("Balance calculator selected.")
+            calculate_balance()
+            check_savings_progress()
 
         elif choice == "4":
-            print("Savings goal selected.")
+            set_savings_goal()
 
         elif choice == "5":
             print("Thank you for using Wallet Wise!")
@@ -45,4 +119,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
