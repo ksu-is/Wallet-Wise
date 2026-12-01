@@ -60,6 +60,9 @@ def track_expenses():
 
     try:
         amount = float(input("Enter expense amount: $"))
+        if amount <= 0:
+            print("Expense must be greater than zero.")
+            return
 
         if amount < 0:
             print("Expense cannot be negative.")
